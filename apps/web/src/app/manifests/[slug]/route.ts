@@ -32,7 +32,9 @@ export async function GET(
   await connection();
   const manifest = buildManifest(name, await runnerBase());
   if (!manifest) return new Response('Not found', { status: 404 });
+  // The CDN keeps each body for an hour: an outside indexer polls all eight
+  // every ~80 s, which a 60 s edge TTL turned into one function call per poll.
   return Response.json(manifest, {
-    headers: { 'cache-control': 'public, max-age=60, s-maxage=60' },
+    headers: { 'cache-control': 'public, max-age=60, s-maxage=3600' },
   });
 }
