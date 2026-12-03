@@ -19,7 +19,8 @@ app resolves that base URL once, in `apps/web/src/lib/runner-url.ts`, in this
 order: `AGENTS_BASE_URL` (deployment override) -> KV (self-reported by the VM)
 -> a committed default. The agent manifests are served from that same value, so
 one URL update reaches the proof feed, the x402 endpoints, and managed
-activation at once. No manifest file to edit, no redeploy.
+activation at once, and the manifests within an hour (CDN cache). No manifest
+file to edit, no redeploy.
 
 ## When the tunnel URL changes
 
