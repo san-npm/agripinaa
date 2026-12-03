@@ -131,9 +131,9 @@ only, public host, DNS resolved and re-checked against private ranges), which
 writes it to KV. `runnerUrl()` resolves in the order `AGENTS_BASE_URL` (env
 override) then KV then a committed default, and the agent manifests served at
 `/manifests/<slug>.json` inject that value per request. One rotation therefore
-reaches the proof feed, the x402 endpoints, the manifests, and managed
-activation at once, with no redeploy and no manifest edit. `ops/launch.md` has
-the operational side.
+reaches the proof feed, the x402 endpoints, and managed activation at once,
+and the manifests within an hour (their CDN cache), with no redeploy and no
+manifest edit. `ops/launch.md` has the operational side.
 
 **The tunnel is also an untrusted boundary.** Anything read back from it goes
 through the shared SSRF guard (`packages/shared/src/ssrf.ts`): scheme and host
